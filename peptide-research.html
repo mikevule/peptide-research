@@ -1,0 +1,1213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Peptide Market Infographic</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0f1e;
+    --surface: #111827;
+    --surface2: #1a2236;
+    --border: rgba(255,255,255,0.07);
+    --accent1: #00e5c0;
+    --accent2: #6c8fff;
+    --accent3: #ff7c5c;
+    --accent4: #f5c842;
+    --text: #e8edf5;
+    --muted: #7a8ba8;
+    --tag-bg: rgba(0,229,192,0.1);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+    padding: 0;
+    overflow-x: hidden;
+  }
+
+  /* Grain overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.5;
+  }
+
+  .page {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 60px 32px 80px;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    text-align: center;
+    margin-bottom: 64px;
+    position: relative;
+  }
+
+  .header-eyebrow {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.25em;
+    color: var(--accent1);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+
+  .header h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(36px, 5vw, 62px);
+    line-height: 1.08;
+    color: #fff;
+    letter-spacing: -0.5px;
+  }
+
+  .header h1 span {
+    color: var(--accent1);
+    font-style: italic;
+  }
+
+  .header-sub {
+    margin-top: 16px;
+    font-size: 15px;
+    color: var(--muted);
+    font-weight: 300;
+    max-width: 520px;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.6;
+  }
+
+  .header-line {
+    width: 48px;
+    height: 2px;
+    background: var(--accent1);
+    margin: 28px auto 0;
+  }
+
+  /* ── SECTION LABELS ── */
+  .section-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    color: var(--accent1);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 22px;
+    color: #fff;
+    margin-bottom: 4px;
+  }
+
+  .section-desc {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  /* ── CARD BASE ── */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 28px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.12), transparent);
+  }
+
+  /* ── Q1: WHAT ARE PEPTIDES ── */
+  .q1-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+
+  .definition-card {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+  }
+
+  .def-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.18em;
+    color: var(--accent2);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .def-text {
+    font-size: 13px;
+    color: var(--text);
+    line-height: 1.65;
+  }
+
+  .def-text strong {
+    color: var(--accent1);
+  }
+
+  /* ── DONUT CHART ── */
+  .donut-wrap {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+  }
+
+  .donut-svg {
+    flex-shrink: 0;
+  }
+
+  .donut-legend {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    flex: 1;
+  }
+
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .legend-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .legend-label {
+    font-size: 13px;
+    color: var(--text);
+    flex: 1;
+  }
+
+  .legend-pct {
+    font-family: 'Space Mono', monospace;
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  /* ── BAR CHART ── */
+  .bar-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .bar-item {}
+
+  .bar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 5px;
+  }
+
+  .bar-name {
+    font-size: 13px;
+    color: var(--text);
+    font-weight: 500;
+  }
+
+  .bar-alias {
+    font-size: 11px;
+    color: var(--muted);
+    font-style: italic;
+  }
+
+  .bar-pct {
+    font-family: 'Space Mono', monospace;
+    font-size: 12px;
+  }
+
+  .bar-track {
+    height: 6px;
+    background: rgba(255,255,255,0.06);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+
+  .bar-fill {
+    height: 100%;
+    border-radius: 999px;
+    transition: width 1s ease;
+  }
+
+  /* ── GRID LAYOUTS ── */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .three-col { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; }
+
+  /* ── PEPTIDE TAGS ── */
+  .peptide-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+  }
+
+  .pill {
+    background: var(--tag-bg);
+    border: 1px solid rgba(0,229,192,0.2);
+    color: var(--accent1);
+    font-size: 11px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-family: 'Space Mono', monospace;
+    letter-spacing: 0.05em;
+  }
+
+  .pill.blue {
+    background: rgba(108,143,255,0.1);
+    border-color: rgba(108,143,255,0.25);
+    color: var(--accent2);
+  }
+
+  .pill.orange {
+    background: rgba(255,124,92,0.1);
+    border-color: rgba(255,124,92,0.25);
+    color: var(--accent3);
+  }
+
+  .pill.yellow {
+    background: rgba(245,200,66,0.1);
+    border-color: rgba(245,200,66,0.25);
+    color: var(--accent4);
+  }
+
+  /* ── STAT BOXES ── */
+  .stat-box {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+    text-align: center;
+  }
+
+  .stat-number {
+    font-family: 'DM Serif Display', serif;
+    font-size: 34px;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .stat-label {
+    font-size: 11px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    line-height: 1.4;
+  }
+
+  /* ── WORLD MAP BARS ── */
+  .world-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .country-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .country-name {
+    font-size: 12px;
+    color: var(--text);
+    width: 110px;
+    flex-shrink: 0;
+  }
+
+  .country-bar-track {
+    flex: 1;
+    height: 5px;
+    background: rgba(255,255,255,0.06);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+
+  .country-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent2), var(--accent1));
+    border-radius: 999px;
+  }
+
+  .country-pct {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+    width: 38px;
+    text-align: right;
+    flex-shrink: 0;
+  }
+
+  /* ── ADMIN FORM TABLE ── */
+  .admin-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+
+  .admin-card {
+    background: var(--surface2);
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    padding: 20px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .admin-card::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px;
+    height: 100%;
+  }
+
+  .admin-card.topical::after { background: var(--accent1); }
+  .admin-card.vial::after { background: var(--accent2); }
+  .admin-card.oral::after { background: var(--accent3); }
+
+  .admin-name {
+    font-family: 'DM Serif Display', serif;
+    font-size: 16px;
+    margin-bottom: 8px;
+  }
+
+  .admin-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 12px;
+  }
+
+  .admin-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+  }
+
+  .admin-row-label { color: var(--muted); }
+  .admin-row-value { font-weight: 600; }
+
+  .pop-bar {
+    margin-top: 10px;
+    height: 4px;
+    background: rgba(255,255,255,0.06);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+
+  /* ── REGULATORY TRAFFIC LIGHT ── */
+  .reg-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+
+  .reg-card {
+    background: var(--surface2);
+    border-radius: 12px;
+    padding: 22px;
+    border: 1px solid var(--border);
+    text-align: center;
+  }
+
+  .reg-light {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    margin: 0 auto 12px;
+  }
+
+  .reg-light.green { background: #00e5a0; box-shadow: 0 0 14px rgba(0,229,160,0.4); }
+  .reg-light.yellow { background: var(--accent4); box-shadow: 0 0 14px rgba(245,200,66,0.4); }
+  .reg-light.red { background: var(--accent3); box-shadow: 0 0 14px rgba(255,124,92,0.4); }
+
+  .reg-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 15px;
+    margin-bottom: 6px;
+  }
+
+  .reg-desc {
+    font-size: 11px;
+    color: var(--muted);
+    line-height: 1.55;
+  }
+
+  .reg-badge {
+    display: inline-block;
+    margin-top: 10px;
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    padding: 3px 8px;
+    border-radius: 4px;
+    text-transform: uppercase;
+  }
+
+  .reg-badge.good { background: rgba(0,229,160,0.15); color: #00e5a0; }
+  .reg-badge.warn { background: rgba(245,200,66,0.15); color: var(--accent4); }
+  .reg-badge.block { background: rgba(255,124,92,0.15); color: var(--accent3); }
+
+  /* ── QC SECTION ── */
+  .qc-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+  }
+
+  .qc-item {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px;
+    text-align: center;
+  }
+
+  .qc-icon {
+    font-family: 'Space Mono', monospace;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--accent1);
+    margin-bottom: 8px;
+  }
+
+  .qc-title {
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+
+  .qc-desc {
+    font-size: 11px;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  /* ── DIVIDER ── */
+  .section-divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--border), transparent);
+    margin: 48px 0;
+  }
+
+  .q-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    background: var(--accent1);
+    color: var(--bg);
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    font-weight: 700;
+    border-radius: 6px;
+    margin-right: 10px;
+    flex-shrink: 0;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 22px;
+  }
+
+  .section-header-text {}
+
+  /* ── FOOTER ── */
+  .footer {
+    text-align: center;
+    margin-top: 64px;
+    padding-top: 28px;
+    border-top: 1px solid var(--border);
+  }
+
+  .footer-text {
+    font-size: 11px;
+    color: var(--muted);
+    font-family: 'Space Mono', monospace;
+    letter-spacing: 0.05em;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .card, .section-header {
+    animation: fadeUp 0.5s ease both;
+  }
+
+  /* stagger cards */
+  .card:nth-child(1) { animation-delay: 0.05s; }
+  .card:nth-child(2) { animation-delay: 0.10s; }
+  .card:nth-child(3) { animation-delay: 0.15s; }
+
+  @media (max-width: 700px) {
+    .two-col, .three-col, .world-grid, .admin-grid, .reg-cards, .qc-grid, .q1-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-eyebrow">Global Market Intelligence Report</div>
+    <h1>The <span>Peptide</span> Market<br>E-Commerce Landscape</h1>
+    <p class="header-sub">A structured breakdown of online demand, consumer behavior, supply chains, and regulatory dynamics across cosmetic, research, and pharmaceutical peptide segments.</p>
+    <div class="header-line"></div>
+  </div>
+
+  <!-- Q1: WHAT ARE PEPTIDES -->
+  <div class="section-header">
+    <div class="q-badge">1</div>
+    <div class="section-header-text">
+      <div class="section-label">Definition</div>
+      <div class="section-title">What are peptides in e-commerce?</div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom:48px;">
+    <div class="q1-grid">
+      <div class="definition-card">
+        <div class="def-label">Core Definition</div>
+        <div class="def-text">Peptides are <strong>short chains of amino acids</strong> used across cosmetics, pharmaceuticals, and biochemical research. In e-commerce, they appear primarily as cosmetic skincare ingredients or as research chemicals targeting niche communities.</div>
+      </div>
+      <div class="definition-card">
+        <div class="def-label">E-Commerce Relevance</div>
+        <div class="def-text">Only <strong>cosmetic peptides</strong> and <strong>research-grade peptides</strong> commonly appear in mainstream online retail. Pharmaceutical peptides are gated behind regulated pharmacy systems and are largely inaccessible on standard platforms.</div>
+      </div>
+    </div>
+    <div style="margin-top:16px;">
+      <div class="def-label" style="margin-bottom:8px;">Key use contexts online</div>
+      <div class="peptide-pills">
+        <span class="pill">Skincare / Anti-aging</span>
+        <span class="pill">Collagen Boosting</span>
+        <span class="pill blue">Biohacking</span>
+        <span class="pill blue">Bodybuilding Recovery</span>
+        <span class="pill blue">Longevity Research</span>
+        <span class="pill yellow">Pharmaceutical Awareness</span>
+        <span class="pill yellow">GLP-1 Weight Loss</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-divider"></div>
+
+  <!-- Q2: PRIMARY CATEGORIES -->
+  <div class="section-header">
+    <div class="q-badge">2</div>
+    <div class="section-header-text">
+      <div class="section-label">Market Structure</div>
+      <div class="section-title">Primary online product categories</div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom:48px;">
+    <div class="donut-wrap">
+      <svg class="donut-svg" width="160" height="160" viewBox="0 0 160 160">
+        <!-- Donut chart: cosmetic 65%, research 30%, pharma 5% -->
+        <!-- total circumference of r=55: 345.4 -->
+        <circle cx="80" cy="80" r="55" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="22"/>
+        <!-- Pharmaceutical: 7.5% offset, 5% -->
+        <circle cx="80" cy="80" r="55" fill="none" stroke="#ff7c5c" stroke-width="22"
+          stroke-dasharray="17.27 328.13"
+          stroke-dashoffset="0"
+          transform="rotate(-90 80 80)"/>
+        <!-- Research: 5% offset, 30% -->
+        <circle cx="80" cy="80" r="55" fill="none" stroke="#6c8fff" stroke-width="22"
+          stroke-dasharray="103.62 241.78"
+          stroke-dashoffset="-17.27"
+          transform="rotate(-90 80 80)"/>
+        <!-- Cosmetic: 35% offset, 65% -->
+        <circle cx="80" cy="80" r="55" fill="none" stroke="#00e5c0" stroke-width="22"
+          stroke-dasharray="224.5 120.9"
+          stroke-dashoffset="-120.89"
+          transform="rotate(-90 80 80)"/>
+        <text x="80" y="75" text-anchor="middle" fill="#fff" font-family="DM Serif Display, serif" font-size="22">65%</text>
+        <text x="80" y="94" text-anchor="middle" fill="#7a8ba8" font-family="DM Sans, sans-serif" font-size="10">Cosmetic</text>
+      </svg>
+      <div class="donut-legend">
+        <div style="margin-bottom:6px;font-family:'Space Mono',monospace;font-size:10px;color:var(--muted);letter-spacing:0.12em;text-transform:uppercase;">Share of online peptide products</div>
+        <div class="legend-item">
+          <div class="legend-dot" style="background:var(--accent1);"></div>
+          <div class="legend-label">Cosmetic Peptides<br><span style="font-size:11px;color:var(--muted);">Skincare brands, beauty e-commerce</span></div>
+          <div class="legend-pct" style="color:var(--accent1);">60-70%</div>
+        </div>
+        <div class="legend-item">
+          <div class="legend-dot" style="background:var(--accent2);"></div>
+          <div class="legend-label">Research Peptides<br><span style="font-size:11px;color:var(--muted);">Specialty research chemical sites</span></div>
+          <div class="legend-pct" style="color:var(--accent2);">25-35%</div>
+        </div>
+        <div class="legend-item">
+          <div class="legend-dot" style="background:var(--accent3);"></div>
+          <div class="legend-label">Pharmaceutical Peptides<br><span style="font-size:11px;color:var(--muted);">Licensed pharmacy platforms only</span></div>
+          <div class="legend-pct" style="color:var(--accent3);">5-10%</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-divider"></div>
+
+  <!-- Q3: CONSUMER DEMAND BY SEGMENT -->
+  <div class="section-header">
+    <div class="q-badge">3</div>
+    <div class="section-header-text">
+      <div class="section-label">Consumer Demand</div>
+      <div class="section-title">Most popular peptide types online</div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom:48px;">
+    <div style="margin-bottom:20px;">
+      <div class="section-label">Global consumer demand by segment</div>
+    </div>
+    <div class="bar-list">
+      <div class="bar-item">
+        <div class="bar-header">
+          <div>
+            <div class="bar-name">Cosmetic / Skincare Peptides</div>
+            <div class="bar-alias">Anti-aging, collagen, Botox alternatives</div>
+          </div>
+          <div class="bar-pct" style="color:var(--accent1);">55-65%</div>
+        </div>
+        <div class="bar-track"><div class="bar-fill" style="width:60%;background:var(--accent1);"></div></div>
+      </div>
+      <div class="bar-item">
+        <div class="bar-header">
+          <div>
+            <div class="bar-name">Fitness / Biohacking Peptides</div>
+            <div class="bar-alias">BPC-157, CJC-1295, TB-500 and others</div>
+          </div>
+          <div class="bar-pct" style="color:var(--accent2);">20-30%</div>
+        </div>
+        <div class="bar-track"><div class="bar-fill" style="width:25%;background:var(--accent2);"></div></div>
+      </div>
+      <div class="bar-item">
+        <div class="bar-header">
+          <div>
+            <div class="bar-name">Medical Peptides (Brand Awareness)</div>
+            <div class="bar-alias">Semaglutide, Tirzepatide - consumer recognition</div>
+          </div>
+          <div class="bar-pct" style="color:var(--accent4);">10-20%</div>
+        </div>
+        <div class="bar-track"><div class="bar-fill" style="width:15%;background:var(--accent4);"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-divider"></div>
+
+  <!-- Q4: FITNESS / BIOHACKING -->
+  <div class="section-header">
+    <div class="q-badge">4</div>
+    <div class="section-header-text">
+      <div class="section-label">Biohacking Niche</div>
+      <div class="section-title">Leading fitness and biohacking peptides</div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom:48px;">
+    <div class="two-col">
+      <div>
+        <div class="section-label" style="margin-bottom:14px;">Demand distribution within niche</div>
+        <div class="bar-list">
+          <div class="bar-item">
+            <div class="bar-header">
+              <div>
+                <div class="bar-name">BPC-157</div>
+                <div class="bar-alias">"Healing peptide" / "Gut repair"</div>
+              </div>
+              <div class="bar-pct" style="color:var(--accent1);">30-35%</div>
+            </div>
+            <div class="bar-track"><div class="bar-fill" style="width:85%;background:var(--accent1);"></div></div>
+          </div>
+          <div class="bar-item">
+            <div class="bar-header">
+              <div>
+                <div class="bar-name">CJC-1295</div>
+                <div class="bar-alias">"GH booster" / "Anti-aging peptide"</div>
+              </div>
+              <div class="bar-pct" style="color:var(--accent2);">15-20%</div>
+            </div>
+            <div class="bar-track"><div class="bar-fill" style="width:50%;background:var(--accent2);"></div></div>
+          </div>
+          <div class="bar-item">
+            <div class="bar-header">
+              <div>
+                <div class="bar-name">Ipamorelin</div>
+                <div class="bar-alias">"GH secretagogue" / "Lean muscle"</div>
+              </div>
+              <div class="bar-pct" style="color:var(--accent2);">15-20%</div>
+            </div>
+            <div class="bar-track"><div class="bar-fill" style="width:50%;background:var(--accent2);"></div></div>
+          </div>
+          <div class="bar-item">
+            <div class="bar-header">
+              <div>
+                <div class="bar-name">TB-500</div>
+                <div class="bar-alias">"Recovery peptide" / "Injury repair"</div>
+              </div>
+              <div class="bar-pct" style="color:var(--accent4);">10-15%</div>
+            </div>
+            <div class="bar-track"><div class="bar-fill" style="width:38%;background:var(--accent4);"></div></div>
+          </div>
+          <div class="bar-item">
+            <div class="bar-header">
+              <div>
+                <div class="bar-name">IGF-1 LR3</div>
+                <div class="bar-alias">"Muscle growth peptide"</div>
+              </div>
+              <div class="bar-pct" style="color:var(--accent4);">10-12%</div>
+            </div>
+            <div class="bar-track"><div class="bar-fill" style="width:32%;background:var(--accent4);"></div></div>
+          </div>
+          <div class="bar-item">
+            <div class="bar-header">
+              <div>
+                <div class="bar-name">Tesamorelin</div>
+                <div class="bar-alias">"Fat-loss peptide" / "Visceral fat"</div>
+              </div>
+              <div class="bar-pct" style="color:var(--accent3);">5-8%</div>
+            </div>
+            <div class="bar-track"><div class="bar-fill" style="width:18%;background:var(--accent3);"></div></div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="section-label" style="margin-bottom:14px;">Consumer search terminology</div>
+        <div style="display:flex;flex-direction:column;gap:12px;">
+          <div class="definition-card" style="padding:16px;">
+            <div class="def-label">BPC-157</div>
+            <div class="peptide-pills" style="margin-top:6px;">
+              <span class="pill" style="font-size:10px;">Healing peptide</span>
+              <span class="pill" style="font-size:10px;">Gut repair peptide</span>
+              <span class="pill" style="font-size:10px;">Body protection compound</span>
+            </div>
+          </div>
+          <div class="definition-card" style="padding:16px;">
+            <div class="def-label">CJC-1295 + Ipamorelin</div>
+            <div class="peptide-pills" style="margin-top:6px;">
+              <span class="pill blue" style="font-size:10px;">Growth hormone peptide</span>
+              <span class="pill blue" style="font-size:10px;">GH secretagogue</span>
+              <span class="pill blue" style="font-size:10px;">Lean muscle peptide</span>
+            </div>
+          </div>
+          <div class="definition-card" style="padding:16px;">
+            <div class="def-label">TB-500 + IGF-1 LR3</div>
+            <div class="peptide-pills" style="margin-top:6px;">
+              <span class="pill orange" style="font-size:10px;">Recovery peptide</span>
+              <span class="pill orange" style="font-size:10px;">Muscle growth peptide</span>
+              <span class="pill orange" style="font-size:10px;">Injury repair</span>
+            </div>
+          </div>
+          <div class="definition-card" style="padding:16px;">
+            <div class="def-label">Tesamorelin</div>
+            <div class="peptide-pills" style="margin-top:6px;">
+              <span class="pill yellow" style="font-size:10px;">Fat-loss peptide</span>
+              <span class="pill yellow" style="font-size:10px;">Visceral fat peptide</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-divider"></div>
+
+  <!-- Q5: COSMETIC PEPTIDES -->
+  <div class="section-header">
+    <div class="q-badge">5</div>
+    <div class="section-header-text">
+      <div class="section-label">Cosmetic Market</div>
+      <div class="section-title">Leading cosmetic peptides and demand drivers</div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom:48px;">
+    <div class="two-col">
+      <div>
+        <div class="section-label" style="margin-bottom:14px;">Demand share within cosmetic peptides</div>
+        <div class="bar-list">
+          <div class="bar-item">
+            <div class="bar-header">
+              <div>
+                <div class="bar-name">Matrixyl (Palmitoyl pentapeptide)</div>
+                <div class="bar-alias">"Collagen peptide" / "Anti-wrinkle peptide"</div>
+              </div>
+              <div class="bar-pct" style="color:var(--accent1);">35-40%</div>
+            </div>
+            <div class="bar-track"><div class="bar-fill" style="width:85%;background:var(--accent1);"></div></div>
+          </div>
+          <div class="bar-item">
+            <div class="bar-header">
+              <div>
+                <div class="bar-name">Argireline (Acetyl hexapeptide-8)</div>
+                <div class="bar-alias">"Botox-like peptide" / "Botox alternative"</div>
+              </div>
+              <div class="bar-pct" style="color:var(--accent2);">20-25%</div>
+            </div>
+            <div class="bar-track"><div class="bar-fill" style="width:55%;background:var(--accent2);"></div></div>
+          </div>
+          <div class="bar-item">
+            <div class="bar-header">
+              <div>
+                <div class="bar-name">GHK-Cu (Copper peptides)</div>
+                <div class="bar-alias">"Copper peptide serum"</div>
+              </div>
+              <div class="bar-pct" style="color:var(--accent4);">20-25%</div>
+            </div>
+            <div class="bar-track"><div class="bar-fill" style="width:55%;background:var(--accent4);"></div></div>
+          </div>
+          <div class="bar-item">
+            <div class="bar-header">
+              <div>
+                <div class="bar-name">Other cosmetic peptides</div>
+                <div class="bar-alias">Emerging ingredients</div>
+              </div>
+              <div class="bar-pct" style="color:var(--muted);">10-20%</div>
+            </div>
+            <div class="bar-track"><div class="bar-fill" style="width:20%;background:var(--muted);"></div></div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="section-label" style="margin-bottom:14px;">Why cosmetic peptides dominate online</div>
+        <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:16px;">
+          <div class="definition-card" style="padding:14px;">
+            <div class="def-label">Regulatory advantage</div>
+            <div class="def-text" style="font-size:12px;">Governed under cosmetic ingredient law, not pharmaceutical law - no prescription required, no platform restrictions.</div>
+          </div>
+          <div class="definition-card" style="padding:14px;">
+            <div class="def-label">Brand integration</div>
+            <div class="def-text" style="font-size:12px;">Embedded into mainstream skincare products across all price tiers - from mass-market to luxury.</div>
+          </div>
+          <div class="definition-card" style="padding:14px;">
+            <div class="def-label">Mass consumer awareness</div>
+            <div class="def-text" style="font-size:12px;">Driven by beauty media, dermatology influencers, and well-funded brand marketing campaigns.</div>
+          </div>
+        </div>
+        <div class="section-label" style="margin-bottom:8px;">Sold through</div>
+        <div class="peptide-pills">
+          <span class="pill">Skincare Brands</span>
+          <span class="pill">Beauty Retailers</span>
+          <span class="pill">Cosmetic Ingredient Marketplaces</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-divider"></div>
+
+  <!-- Q6: REGULATORY -->
+  <div class="section-header">
+    <div class="q-badge">6</div>
+    <div class="section-header-text">
+      <div class="section-label">Legal Landscape</div>
+      <div class="section-title">Regulatory considerations for e-commerce</div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom:48px;">
+    <div class="reg-cards">
+      <div class="reg-card">
+        <div class="reg-light green"></div>
+        <div class="reg-title">Cosmetic Peptides</div>
+        <div class="reg-desc">Regulated under standard cosmetic ingredient laws. Most viable category for e-commerce with high consumer acceptance and no platform restrictions.</div>
+        <span class="reg-badge good">Strong viability</span>
+      </div>
+      <div class="reg-card">
+        <div class="reg-light yellow"></div>
+        <div class="reg-title">Research Peptides</div>
+        <div class="reg-desc">Sold as "not for human consumption." Legal gray area with growing regulatory scrutiny. High growth potential in niche communities but carries platform and legal risk.</div>
+        <span class="reg-badge warn">Gray area</span>
+      </div>
+      <div class="reg-card">
+        <div class="reg-light red"></div>
+        <div class="reg-title">Pharmaceutical Peptides</div>
+        <div class="reg-desc">Must be approved by FDA, EMA, Health Canada, or equivalent. Not sold on standard e-commerce. Restricted to licensed pharmacies and clinics.</div>
+        <span class="reg-badge block">Heavily restricted</span>
+      </div>
+    </div>
+    <div style="margin-top:20px;padding-top:20px;border-top:1px solid var(--border);">
+      <div class="section-label" style="margin-bottom:10px;">Key regulatory bodies</div>
+      <div class="peptide-pills">
+        <span class="pill">U.S. FDA</span>
+        <span class="pill">European Medicines Agency</span>
+        <span class="pill">Health Canada</span>
+        <span class="pill blue">Vietnam Ministry of Health</span>
+        <span class="pill orange">National Cosmetic Standards</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-divider"></div>
+
+  <!-- Q7: GLOBAL DEMAND -->
+  <div class="section-header">
+    <div class="q-badge">7</div>
+    <div class="section-header-text">
+      <div class="section-label">Geographic Distribution</div>
+      <div class="section-title">Global consumer demand by country</div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom:48px;">
+    <div class="two-col">
+      <div>
+        <div class="section-label" style="margin-bottom:14px;">Estimated share of online peptide demand</div>
+        <div style="display:flex;flex-direction:column;gap:11px;">
+          <div class="country-row">
+            <div class="country-name">United States</div>
+            <div class="country-bar-track"><div class="country-bar-fill" style="width:92%;"></div></div>
+            <div class="country-pct">38-42%</div>
+          </div>
+          <div class="country-row">
+            <div class="country-name">European Union</div>
+            <div class="country-bar-track"><div class="country-bar-fill" style="width:50%;"></div></div>
+            <div class="country-pct">18-22%</div>
+          </div>
+          <div class="country-row">
+            <div class="country-name">China</div>
+            <div class="country-bar-track"><div class="country-bar-fill" style="width:34%;"></div></div>
+            <div class="country-pct">12-15%</div>
+          </div>
+          <div class="country-row">
+            <div class="country-name">Southeast Asia</div>
+            <div class="country-bar-track"><div class="country-bar-fill" style="width:18%;"></div></div>
+            <div class="country-pct">6-8%</div>
+          </div>
+          <div class="country-row">
+            <div class="country-name">Canada</div>
+            <div class="country-bar-track"><div class="country-bar-fill" style="width:15%;"></div></div>
+            <div class="country-pct">5-7%</div>
+          </div>
+          <div class="country-row">
+            <div class="country-name">United Kingdom</div>
+            <div class="country-bar-track"><div class="country-bar-fill" style="width:14%;"></div></div>
+            <div class="country-pct">5-6%</div>
+          </div>
+          <div class="country-row">
+            <div class="country-name">Australia</div>
+            <div class="country-bar-track"><div class="country-bar-fill" style="width:11%;"></div></div>
+            <div class="country-pct">4-5%</div>
+          </div>
+          <div class="country-row">
+            <div class="country-name">Rest of World</div>
+            <div class="country-bar-track"><div class="country-bar-fill" style="width:16%;background:var(--muted);"></div></div>
+            <div class="country-pct">5-8%</div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="section-label" style="margin-bottom:14px;">Southeast Asia breakdown (~6-8% global)</div>
+        <div style="display:flex;flex-direction:column;gap:11px;margin-bottom:24px;">
+          <div class="country-row">
+            <div class="country-name">Thailand</div>
+            <div class="country-bar-track"><div class="country-bar-fill" style="width:80%;background:linear-gradient(90deg,#f5c842,#00e5c0);"></div></div>
+            <div class="country-pct">35-40%</div>
+          </div>
+          <div class="country-row">
+            <div class="country-name">Singapore</div>
+            <div class="country-bar-track"><div class="country-bar-fill" style="width:58%;background:linear-gradient(90deg,#f5c842,#00e5c0);"></div></div>
+            <div class="country-pct">25-30%</div>
+          </div>
+          <div class="country-row">
+            <div class="country-name">Vietnam</div>
+            <div class="country-bar-track"><div class="country-bar-fill" style="width:46%;background:linear-gradient(90deg,#f5c842,#00e5c0);"></div></div>
+            <div class="country-pct">20-25%</div>
+          </div>
+          <div class="country-row">
+            <div class="country-name">Other SEA</div>
+            <div class="country-bar-track"><div class="country-bar-fill" style="width:26%;background:var(--muted);"></div></div>
+            <div class="country-pct">10-20%</div>
+          </div>
+        </div>
+        <div class="definition-card" style="padding:16px;">
+          <div class="def-label">Vietnam spotlight</div>
+          <div class="def-text" style="font-size:12px;">Vietnam accounts for ~1-2% of global demand. Key growth drivers include <strong>skincare e-commerce expansion</strong>, cosmetic ingredient imports, and growing interest in biohacking and wellness products. Research peptides typically enter through informal imports.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-divider"></div>
+
+  <!-- Q8: QUALITY CONTROL + ADMINISTRATION FORMS -->
+  <div class="section-header">
+    <div class="q-badge">8</div>
+    <div class="section-header-text">
+      <div class="section-label">Quality, Supply and Delivery</div>
+      <div class="section-title">Administration forms, production cost and quality standards</div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom:28px;">
+    <div class="section-label" style="margin-bottom:18px;">Peptide administration forms - cost vs. popularity</div>
+    <div class="admin-grid">
+      <div class="admin-card topical">
+        <div class="admin-name" style="color:var(--accent1);">Topical Serums / Creams</div>
+        <div style="font-size:11px;color:var(--muted);line-height:1.5;">Applied directly to skin. Primary format for cosmetic peptides. No special storage required.</div>
+        <div class="admin-meta">
+          <div class="admin-row">
+            <span class="admin-row-label">Production Cost</span>
+            <span class="admin-row-value" style="color:var(--accent1);">Low - Moderate</span>
+          </div>
+          <div class="admin-row">
+            <span class="admin-row-label">Cold Chain</span>
+            <span class="admin-row-value">Not required</span>
+          </div>
+          <div class="admin-row">
+            <span class="admin-row-label">User Popularity</span>
+            <span class="admin-row-value" style="color:var(--accent1);">Very High</span>
+          </div>
+          <div class="admin-row">
+            <span class="admin-row-label">Primary Market</span>
+            <span class="admin-row-value">Cosmetic</span>
+          </div>
+        </div>
+        <div class="pop-bar"><div style="height:100%;width:90%;background:var(--accent1);border-radius:999px;"></div></div>
+      </div>
+      <div class="admin-card vial">
+        <div class="admin-name" style="color:var(--accent2);">Lyophilized (Powder) Vials</div>
+        <div style="font-size:11px;color:var(--muted);line-height:1.5;">Freeze-dried peptide powder. Reconstituted with bacteriostatic water before subcutaneous injection. Requires cold-chain logistics.</div>
+        <div class="admin-meta">
+          <div class="admin-row">
+            <span class="admin-row-label">Production Cost</span>
+            <span class="admin-row-value" style="color:var(--accent3);">High</span>
+          </div>
+          <div class="admin-row">
+            <span class="admin-row-label">Cold Chain</span>
+            <span class="admin-row-value" style="color:var(--accent3);">Required</span>
+          </div>
+          <div class="admin-row">
+            <span class="admin-row-label">User Popularity</span>
+            <span class="admin-row-value" style="color:var(--accent2);">Moderate (Niche)</span>
+          </div>
+          <div class="admin-row">
+            <span class="admin-row-label">Primary Market</span>
+            <span class="admin-row-value">Research / Biohacking</span>
+          </div>
+        </div>
+        <div class="pop-bar"><div style="height:100%;width:48%;background:var(--accent2);border-radius:999px;"></div></div>
+      </div>
+      <div class="admin-card oral">
+        <div class="admin-name" style="color:var(--accent3);">Oral / Sublingual</div>
+        <div style="font-size:11px;color:var(--muted);line-height:1.5;">Capsules, tablets or sublingual drops. Lower bioavailability than injection. Growing in the wellness supplement segment.</div>
+        <div class="admin-meta">
+          <div class="admin-row">
+            <span class="admin-row-label">Production Cost</span>
+            <span class="admin-row-value" style="color:var(--accent4);">Moderate</span>
+          </div>
+          <div class="admin-row">
+            <span class="admin-row-label">Cold Chain</span>
+            <span class="admin-row-value">Not required</span>
+          </div>
+          <div class="admin-row">
+            <span class="admin-row-label">User Popularity</span>
+            <span class="admin-row-value" style="color:var(--accent3);">Emerging</span>
+          </div>
+          <div class="admin-row">
+            <span class="admin-row-label">Primary Market</span>
+            <span class="admin-row-value">Wellness Supplements</span>
+          </div>
+        </div>
+        <div class="pop-bar"><div style="height:100%;width:30%;background:var(--accent3);border-radius:999px;"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom:28px;">
+    <div class="section-label" style="margin-bottom:18px;">Quality control indicators to look for in e-commerce vendors</div>
+    <div class="qc-grid">
+      <div class="qc-item">
+        <div class="qc-icon">GMP</div>
+        <div class="qc-title">Good Manufacturing Practice</div>
+        <div class="qc-desc">Ensures controlled, validated production environments and consistent output quality.</div>
+      </div>
+      <div class="qc-item">
+        <div class="qc-icon">COA</div>
+        <div class="qc-title">Certificate of Analysis</div>
+        <div class="qc-desc">Confirms purity percentage, molecular identity, and acceptable impurity levels per batch.</div>
+      </div>
+      <div class="qc-item">
+        <div class="qc-icon">HPLC</div>
+        <div class="qc-title">Analytical Verification</div>
+        <div class="qc-desc">HPLC and mass spectrometry testing confirm compound identity and structural integrity.</div>
+      </div>
+      <div class="qc-item">
+        <div class="qc-icon">LOT</div>
+        <div class="qc-title">Batch Traceability</div>
+        <div class="qc-desc">Reliable vendors provide batch numbers, manufacturing dates, and storage conditions.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="section-label" style="margin-bottom:14px;">Major supply chain participants</div>
+    <div class="two-col">
+      <div>
+        <div class="def-label" style="margin-bottom:10px;">Pharmaceutical developers</div>
+        <div class="peptide-pills">
+          <span class="pill">Novo Nordisk</span>
+          <span class="pill">Eli Lilly</span>
+          <span class="pill">Sanofi</span>
+          <span class="pill">Novartis</span>
+        </div>
+      </div>
+      <div>
+        <div class="def-label" style="margin-bottom:10px;">Contract peptide manufacturers</div>
+        <div class="peptide-pills">
+          <span class="pill blue">Bachem Holding AG</span>
+          <span class="pill blue">CPC Scientific</span>
+          <span class="pill blue">Neuland Laboratories</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div class="footer-text">Peptide E-Commerce Market Intelligence &mdash; Data compiled for research and strategic planning purposes</div>
+  </div>
+
+</div>
+</body>
+</html>
+```
